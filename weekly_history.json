@@ -1,15 +1,5 @@
 [
   {
-    "date": "2026-11-19",
-    "stories": [
-      {
-        "title": "China, US, Russia issue 'peace declaration' after summit",
-        "category": "World",
-        "why_it_matters": "It is a rare joint statement from the three powers' leaders, issued while both the Ukraine war and the Iran situation remain unresolved."
-      }
-    ]
-  },
-  {
     "date": "2026-11-20",
     "stories": [
       {
@@ -68,6 +58,10 @@
   },
   {
     "date": "2026-11-27",
+    "stories": []
+  },
+  {
+    "date": "2026-11-28",
     "stories": []
   }
 ]
