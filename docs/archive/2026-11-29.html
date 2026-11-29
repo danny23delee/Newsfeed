@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html><body style="margin:0;padding:0;background:#f2efe9;">
+<div style="max-width:640px;margin:0 auto;background:#fff;padding:28px 24px;">
+  <div style="text-align:center;border-bottom:4px double #111;padding-bottom:10px;margin-bottom:18px;">
+    <div style="font-family:Georgia,serif;font-size:30px;font-weight:900;letter-spacing:0.02em;">THE MORNING BRIEF</div>
+    <div style="font-size:12px;color:#555;text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">Sunday 29 November 2026</div>
+    <div style="text-align:center;font-family:Georgia,serif;font-size:13px;color:#555;margin-top:6px;">Dublin today: Light drizzle, 7–12°C, 84% chance of rain</div>
+  </div>
+
+  
+        <div style="border:2px solid #111;padding:16px 18px;margin-bottom:24px;">
+          <div style="font-family:Georgia,serif;font-size:16px;font-weight:900;text-transform:uppercase;margin-bottom:8px;">🔎 Verify a Claim</div>
+          <div style="font-family:Georgia,serif;font-size:13px;color:#555;margin-bottom:10px;">Heard something on TikTok or elsewhere? Check it against real news sources.</div>
+          <div style="display:flex;gap:8px;">
+            <input id="verify-input" type="text" placeholder="e.g. Did the government really ban X?" style="flex:1;padding:8px;font-family:Georgia,serif;font-size:14px;border:1px solid #999;box-sizing:border-box;" />
+            <button id="verify-btn" style="padding:8px 16px;font-family:Georgia,serif;font-weight:700;background:#111;color:#fff;border:none;cursor:pointer;white-space:nowrap;">Check</button>
+          </div>
+          <div id="verify-result" style="margin-top:12px;font-family:Georgia,serif;font-size:14px;color:#333;white-space:pre-wrap;line-height:1.5;"></div>
+        </div>
+        <script>
+        (function() {
+          var btn = document.getElementById('verify-btn');
+          var input = document.getElementById('verify-input');
+          var result = document.getElementById('verify-result');
+          function runCheck() {
+            var query = input.value.trim();
+            if (!query) return;
+            result.textContent = 'Checking...';
+            btn.disabled = true;
+            fetch("newslette-verify.daniel04delee.workers.dev", {
+              method: 'POST',
+              headers: {'Content-Type': 'application/json'},
+              body: JSON.stringify({query: query})
+            })
+              .then(function(r) { return r.json(); })
+              .then(function(data) {
+                result.textContent = data.error ? ('Error: ' + data.error) : data.result;
+              })
+              .catch(function(e) {
+                result.textContent = 'Something went wrong: ' + e;
+              })
+              .finally(function() { btn.disabled = false; });
+          }
+          btn.addEventListener('click', runCheck);
+          input.addEventListener('keydown', function(e) { if (e.key === 'Enter') runCheck(); });
+        })();
+        </script>
+        
+  
+        <div style="background:#111;color:#fff;padding:14px 18px;margin-bottom:22px;">
+          <div style="font-family:Georgia,serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">Today's Bulletin</div>
+          <ul style="font-family:Georgia,serif;font-size:14px;line-height:1.4;padding-left:18px;margin:0;"><li style='margin-bottom:6px;'>Ebola deaths in DR Congo exceed 6,000, government data shows, laying bare the scale of the outbreak.</li><li style='margin-bottom:6px;'>Spain votes in an early election with strong turnout, and the result could mark a historic shift in Spanish politics.</li><li style='margin-bottom:6px;'>Ireland faces a new corporate tax threat, with tech giants booking 90% of their EU bills here while other countries object.</li><li style='margin-bottom:6px;'>Ireland's 'triple lock' row is provoking strong disagreement, and Safe Ireland's CEO calls femicide figures at 'epidemic level'.</li><li style='margin-bottom:6px;'>Sport: Szoboszlai scores a stunner as Liverpool's winning run ends in a 1-1 Merseyside derby draw with Everton, while Pochettino's Man Utd fall into crisis after a Brentford battering.</li></ul>
+        </div>
+        
+  
+    <div style="border:2px solid #111;padding:16px 18px;margin-bottom:24px;background:#faf8f4;">
+      <div style="font-family:Georgia,serif;font-size:20px;font-weight:900;text-transform:uppercase;margin-bottom:10px;">⚽ Fixtures &amp; Results</div>
+      
+      <div style="font-weight:700;font-family:Georgia,serif;font-size:16px;margin-bottom:6px;">Today's Fixtures</div>
+      <p style='color:#777;font-family:Georgia,serif;font-size:15px;'>No Liverpool, Real Betis, or Cork City fixtures today.</p>
+    
+      <div style="font-weight:700;font-family:Georgia,serif;font-size:16px;margin-top:14px;margin-bottom:6px;">Yesterday's Results</div>
+      <p style='color:#777;font-family:Georgia,serif;font-size:15px;'>No results from yesterday.</p>
+    
+    </div>
+    
+  
+        <div style="border:1px solid #ccc;padding:12px 16px;margin-bottom:24px;">
+          <div style="font-family:Georgia,serif;font-size:14px;font-weight:700;text-transform:uppercase;margin-bottom:6px;">💷 Next Match Odds (informational only)</div>
+          <ul style='font-family:Georgia,serif;font-size:13px;color:#333;padding-left:22px;margin:0 0 16px;'><li style='margin-bottom:6px;'>Liverpool v Sunderland: Liverpool 1.3, Sunderland 7.0, Draw 5.25 (via Casumo)</li></ul>
+        </div>
+        
+  
+        <div style="border:1px solid #ccc;padding:12px 16px;margin-bottom:24px;">
+          <div style="font-family:Georgia,serif;font-size:14px;font-weight:700;text-transform:uppercase;margin-bottom:6px;">📅 On The Calendar</div>
+          <ul style='font-family:Georgia,serif;font-size:13px;color:#333;padding-left:22px;margin:0 0 16px;'><li style='margin-bottom:6px;'>Federal Reserve (FOMC) rate decision — Wed 09 Dec (in 10 days)</li></ul>
+        </div>
+        
+
+  <div style="font-family:Georgia,serif;font-size:18px;font-weight:700;text-transform:uppercase;border-bottom:2px solid #111;margin:26px 0 12px;padding-bottom:4px;">🔴 Top Stories</div>
+  <p style='color:#777;'>Nothing cleared the must-know bar today.</p>
+
+  
+        <div style="font-family:Georgia,serif;font-size:18px;font-weight:700;text-transform:uppercase;border-bottom:2px solid #111;margin:26px 0 12px;padding-bottom:4px;">📊 This Week</div>
+        <ul style="font-family:Georgia,serif;font-size:14px;line-height:1.5;color:#333;padding-left:20px;margin:0 0 16px;"><li style='margin-bottom:8px;'>UK and EU launched a formal reset in relations, with deals on food and youth mobility that alter the post-Brexit terms between the two sides.</li><li style='margin-bottom:8px;'>Trump, Putin and Xi released a 'peace declaration' after a historic meeting. It was the first time the three leaders had held a trilateral discussion.</li><li style='margin-bottom:8px;'>HSE leadership dispute, part one: O'Connor said he will 'vigorously' challenge his sacking as HSE chief, turning the dismissal into a contested dispute over the leadership of a major public body.</li><li style='margin-bottom:8px;'>HSE leadership dispute, part two: the HSE board said the CEO was removed unanimously and not over a single event. This was its account of a decision that had been publicly questioned.</li><li style='margin-bottom:8px;'>HSE leadership dispute, part three: Martin said the HSE must provide a full account of the CEO's removal, a sign the Government is not fully backing the board's handling of it.</li></ul>
+        
+
+  <div style="font-family:Georgia,serif;font-size:16px;font-weight:700;text-transform:uppercase;border-bottom:2px solid #111;margin:26px 0 12px;padding-bottom:4px;">🇮🇪 Ireland</div>
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Govt hiding behind mediation process, says Labour</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">RTE - News</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">Labour's health spokesperson said it is unacceptable that, a week into the crisis over the HSE Board's sacking of Anne O'Connor, there are still no answers. He accused the Government of hiding behind a mediation process. The crisis involves the leadership of the HSE, and the lack of answers raises questions about accountability. Watch whether the Government gives the answers Labour is demanding, and how the mediation process plays out.</div>
+          <a href="https://www.rte.ie/news/politics/2026/1129/1601024-taoiseach-carroll-macneill/" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">How data centre growth impacts Ireland's climate targets</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">RTE - News</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">An RTÉ Investigates analysis found that data centres in Ireland were responsible for more than 1.7 million tonnes of carbon dioxide emissions in 2025. The figure links the growth of data centres directly to Ireland's climate targets. Watch how the growth in data centres is weighed against Ireland's climate targets.</div>
+          <a href="https://www.rte.ie/news/2026/1129/1600799-data-centres-ireland/" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Femicide figures at 'epidemic level' - Safe Ireland CEO</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">RTE - News</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">Safe Ireland Chief Executive Christine Lodge said Ireland's femicide figures are at "epidemic level". A leading figure in the sector is describing the scale of femicide in Ireland in the starkest terms. Watch for any response to this characterisation from policymakers or others.</div>
+          <a href="https://www.rte.ie/news/ireland/2026/1129/1601062-domestic-violence-ireland/" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">'No closure' after Bouchaker sentence, says mother</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">RTE - News</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">The mother of a little girl who was stabbed outside her school in Dublin three years ago said "there is no closure". Her comments followed the life sentence given to the man who attacked her daughter. It shows the lasting impact on the victim's family even after the case has reached a sentence. Watch for further reaction from the family as the aftermath of the sentencing continues.</div>
+          <a href="https://www.rte.ie/news/2026/1128/1601004-parnell-square-dublin-child/" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        <div style="font-family:Georgia,serif;font-size:16px;font-weight:700;text-transform:uppercase;border-bottom:2px solid #111;margin:26px 0 12px;padding-bottom:4px;">💷 Business & Markets</div>
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Ireland faces a new corporate tax threat: tech giants booking 90% of their EU bills here</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">TheJournal.ie (VERIFY)</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">Ireland gets huge portions of the tax paid in the EU by many of the biggest tech companies operating there. Other countries are reportedly not pleased about it. It points to a potential new threat to Ireland's corporate tax position, as other countries object. Watch for pressure from other countries over where tech giants book their EU tax bills.</div>
+          <a href="https://www.thejournal.ie/corporate-tax-risk-tech-giants-neighbours-not-happy-7240558-Nov2026/" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Harsh winter in Europe could drive energy prices 'even higher', agency boss warns</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">BBC - Business</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">The International Energy Agency's Dr Fatih Birol said it is "impossible" to imagine the energy system returning to how it was pre-war. A harsh winter in Europe, he warned, could push energy prices "even higher". It suggests higher energy costs may not be temporary, which matters for European households and businesses. Watch how the winter weather in Europe affects energy prices.</div>
+          <a href="https://www.bbc.co.uk/news/articles/cm3vgznnkdqdo?at_medium=RSS&at_campaign=rss" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        <div style="font-family:Georgia,serif;font-size:16px;font-weight:700;text-transform:uppercase;border-bottom:2px solid #111;margin:26px 0 12px;padding-bottom:4px;">🏛️ Politics</div>
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Can we have a referendum? Does peacekeeping need a UN mandate? Five claims on the Triple Lock</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">TheJournal.ie (VERIFY)</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">A fact-check examined five claims that feature heavily in the ongoing debate over the Triple Lock, including whether a referendum is possible and whether peacekeeping needs a UN mandate. It helps separate fact from claim in a debate that has become heated. Watch how the debate over the Triple Lock develops and whether these claims keep being used.</div>
+          <a href="https://www.thejournal.ie/factcheck-triple-lock-referendum-peacekeeping-nice-lisbon-legislation-7236302-Nov2026/" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Reform or tearing up a promise? The row over the Irish 'triple lock' explained</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">BBC - World</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">Plans to change the Irish 'triple lock' have become some of the most controversial government proposals in recent times. The row is over whether this is reform or the tearing up of a promise. The proposals are provoking strong disagreement, which makes them politically significant. Watch how the Government responds to the controversy as the plans to change the triple lock move forward.</div>
+          <a href="https://www.bbc.co.uk/news/articles/cw8dvel21em8o?at_medium=RSS&at_campaign=rss" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        <div style="font-family:Georgia,serif;font-size:16px;font-weight:700;text-transform:uppercase;border-bottom:2px solid #111;margin:26px 0 12px;padding-bottom:4px;">🤖 Technology</div>
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Google DeepMind chief says recent leap in AI capabilities is from self-improvement</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">FT - World</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">Kavukcuoglu told the FT that the recent leap in AI capabilities comes from self-improvement. He said the success of Google DeepMind's latest models has put the group back on the map as a leader in frontier AI. It signals that Google DeepMind sees itself as competitive again at the frontier of AI. Watch for further evidence of how self-improvement shapes the group's models and its standing in frontier AI.</div>
+          <a href="https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1?syn-25a6b1a6=1" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        <div style="font-family:Georgia,serif;font-size:16px;font-weight:700;text-transform:uppercase;border-bottom:2px solid #111;margin:26px 0 12px;padding-bottom:4px;">🌍 World</div>
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Ebola deaths in DR Congo exceed 6,000, govt data shows</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">RTE - News</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">Government data shows the Democratic Republic of Congo has recorded more than 6,000 deaths in its current Ebola outbreak. The death toll shows the scale of the outbreak. Watch for updated government figures on deaths in the outbreak.</div>
+          <a href="https://www.rte.ie/news/world/2026/1129/1601054-dr-congo-ebola/" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Strong turnout as Spain votes in early election</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">RTE - News</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">Spaniards turned out in large numbers to vote in an early election. It could bring the far right into Spain's national government for the first time since the return of democracy. The result could mark a historic shift in Spanish politics. Watch the election result and whether the far right enters national government.</div>
+          <a href="https://www.rte.ie/news/2026/1129/1601031-spain-election/" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Eisenkot downplays unity govt option after Tel Aviv talks</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">RTE - News</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">After talks in Tel Aviv, Gadi Eisenkot appeared to play down the prospects of forming a unity government with Israeli Prime Minister Benjamin Netanyahu. It affects the chances of a unity government in Israel. Watch for further statements from Eisenkot or Netanyahu on whether any unity arrangement is possible.</div>
+          <a href="https://www.rte.ie/news/2026/1129/1601030-israel-coalition-talks/" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Iran used Starlink in attacks on US forces - reports</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">RTE - News</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">The Washington Post reported that Iran used SpaceX's Starlink satellite internet services in attacks on US forces. This came after the United States and Israel launched strikes against Iran. It suggests a commercial satellite service was used in military attacks. Watch for responses to the report, including any reaction from SpaceX or the US.</div>
+          <a href="https://www.rte.ie/news/2026/1129/1601026-iran-starlink-musk/" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+
+  <div style="font-family:Georgia,serif;font-size:16px;font-weight:700;text-transform:uppercase;border-bottom:2px solid #111;margin:26px 0 12px;padding-bottom:4px;">👀 Worth Knowing</div>
+  <ul style='font-family:Georgia,serif;font-size:14px;color:#333;padding-left:22px;margin:0 0 16px;'><li style='margin-bottom:6px;'><a href='https://www.thejournal.ie/ireland-housing-project-delays-7242084-Nov2026/' style='color:#333;text-decoration:none;'>65% of Irish architectural practices report housing delays, survey finds</a> <span style='color:#999;font-size:12px;'>(TheJournal.ie (VERIFY))</span></li><li style='margin-bottom:6px;'><a href='https://www.thejournal.ie/internet-diaries-russia-laptop-leak-john-mark-dougan-7237424-Nov2026/' style='color:#333;text-decoration:none;'>What could I find among leaked laptop messages of a Russian operator who wanted Irish contacts?</a> <span style='color:#999;font-size:12px;'>(TheJournal.ie (VERIFY))</span></li><li style='margin-bottom:6px;'><a href='https://www.rte.ie/news/europe/2026/1129/1601027-switzerland-referendum/' style='color:#333;text-decoration:none;'>Swiss vote to back easing weapons exports: exit poll</a> <span style='color:#999;font-size:12px;'>(RTE - News)</span></li><li style='margin-bottom:6px;'><a href='https://www.rte.ie/news/uk/2026/1128/1601012-uk-cyber-incident/' style='color:#333;text-decoration:none;'>UK pensions confirms it was targeted in cyber-attack</a> <span style='color:#999;font-size:12px;'>(RTE - News)</span></li><li style='margin-bottom:6px;'><a href='https://www.ft.com/content/260cdf2f-f878-4b00-9ea3-5253d7697d13?syn-25a6b1a6=1' style='color:#333;text-decoration:none;'>The Russian billionaire with a secret stake in Tether</a> <span style='color:#999;font-size:12px;'>(FT - World)</span></li><li style='margin-bottom:6px;'><a href='https://www.ft.com/content/efad50b4-5d99-4472-9ea8-896f7602e958?syn-25a6b1a6=1' style='color:#333;text-decoration:none;'>AI disruption prompts US law firms to delay private equity deals</a> <span style='color:#999;font-size:12px;'>(FT - World)</span></li></ul>
+
+  <div style="font-family:Georgia,serif;font-size:16px;font-weight:700;text-transform:uppercase;border-bottom:2px solid #111;margin:26px 0 12px;padding-bottom:4px;">🏆 Sport</div>
+
+  <div style="font-weight:700;font-family:Georgia,serif;font-size:15px;margin-bottom:10px;">Premier League</div>
+  
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Pochettino's Man Utd in crisis after Brentford battering</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 6px;text-transform:uppercase;letter-spacing:0.03em;">BBC - Football</div>
+          <div style="font-size:14px;color:#333;line-height:1.5;font-family:Georgia,serif;">Manchester United lose back-to-back league games by four goals after being thumped by Brentford in Mauricio Pochettino's first Premier League game in charge at Old Trafford.</div>
+          <a href="https://www.bbc.co.uk/sport/football/videos/ckj05yl2lzgmo?at_medium=RSS&at_campaign=rss" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Points shared in entertaining Merseyside derby</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 6px;text-transform:uppercase;letter-spacing:0.03em;">Sky Sports - Football</div>
+          <div style="font-size:14px;color:#333;line-height:1.5;font-family:Georgia,serif;">Everton and Liverpool shared the points in an entertaining Merseyside derby, with highlights of the Premier League match available to watch for free.</div>
+          <a href="https://www.skysports.com/watch/video/13617950/everton-1-1-liverpool-premier-league-highlights" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Ipswich and Villa extend winless runs with draw</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 6px;text-transform:uppercase;letter-spacing:0.03em;">BBC - Football</div>
+          <div style="font-size:14px;color:#333;line-height:1.5;font-family:Georgia,serif;">Ipswich hold Aston Villa to a draw in their Premier League clash, leaving the Tractor Boys six games without a win while Villa have yet to take victory in seven.</div>
+          <a href="https://www.bbc.co.uk/sport/football/videos/c65y1ee1qzx7o?at_medium=RSS&at_campaign=rss" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+
+  <div style="font-weight:700;font-family:Georgia,serif;font-size:15px;margin:16px 0 10px;">Champions League</div>
+  <p style='color:#777;'>No notable general Champions League storylines today.</p>
+
+  <div style="font-weight:700;font-family:Georgia,serif;font-size:15px;margin:16px 0 10px;">Other Sports</div>
+  <ul style='font-family:Georgia,serif;font-size:14px;color:#333;padding-left:22px;margin:0 0 16px;'><li style='margin-bottom:6px;'><a href='https://www.bbc.co.uk/sport/cricket/articles/c8752qglyp5xo?at_medium=RSS&at_campaign=rss' style='color:#333;text-decoration:none;'>England hold nerve to seal T20 series victory</a> <span style='color:#999;font-size:12px;'>(BBC - Sport)</span></li><li style='margin-bottom:6px;'><a href='https://www.bbc.co.uk/sport/motorsport/articles/c32l5x5wnx2qo?at_medium=RSS&at_campaign=rss' style='color:#333;text-decoration:none;'>Retiring MotoGP champion Marquez second in final race</a> <span style='color:#999;font-size:12px;'>(BBC - Sport)</span></li><li style='margin-bottom:6px;'><a href='https://www.bbc.co.uk/sport/rugby-union/videos/ckedq55jq8y3o?at_medium=RSS&at_campaign=rss' style='color:#333;text-decoration:none;'>New Zealand produce fine display to dispatch sloppy England</a> <span style='color:#999;font-size:12px;'>(BBC - Sport)</span></li><li style='margin-bottom:6px;'><a href='https://www.bbc.co.uk/sport/tennis/videos/cmp3vqkkyvd7o?at_medium=RSS&at_campaign=rss' style='color:#333;text-decoration:none;'>Alcaraz sends Spain into Davis Cup final with dominant win against Fery</a> <span style='color:#999;font-size:12px;'>(BBC - Sport)</span></li></ul>
+
+  
+
+  <div style="font-weight:700;font-family:Georgia,serif;font-size:15px;margin:16px 0 10px;">Your Teams &amp; Players</div>
+  
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Who had a game to forget? - player ratings for Everton v Liverpool</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 6px;text-transform:uppercase;letter-spacing:0.03em;">BBC - Football</div>
+          <div style="font-size:14px;color:#333;line-height:1.5;font-family:Georgia,serif;">The article presents player ratings for both Everton and Liverpool following their Premier League match, assessing how each side's players performed.</div>
+          <a href="https://www.bbc.co.uk/sport/football/articles/cv62pzkpdklgo?at_medium=RSS&at_campaign=rss" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Point not good enough for Liverpool - Iraola</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 6px;text-transform:uppercase;letter-spacing:0.03em;">BBC - Football</div>
+          <div style="font-size:14px;color:#333;line-height:1.5;font-family:Georgia,serif;">Andoni Iraola said a draw was not "a good result for us" after the Merseyside derby finished 1-1.</div>
+          <a href="https://www.bbc.co.uk/sport/football/videos/cqd01d9k4k0zo?at_medium=RSS&at_campaign=rss" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Stopping Pajor key to Republic of Ireland World Cup hopes</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 6px;text-transform:uppercase;letter-spacing:0.03em;">BBC - Football</div>
+          <div style="font-size:14px;color:#333;line-height:1.5;font-family:Georgia,serif;">BBC Sport NI looks at how Republic of Ireland will try to contain Poland's prolific captain Ewa Pajor over two legs as they look to qualify for the Women's World Cup.</div>
+          <a href="https://www.bbc.co.uk/sport/football/articles/cmvg2dx3qxzyo?at_medium=RSS&at_campaign=rss" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Stopping Pajor key to Republic of Ireland World Cup hopes</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 6px;text-transform:uppercase;letter-spacing:0.03em;">BBC - Football</div>
+          <div style="font-size:14px;color:#333;line-height:1.5;font-family:Georgia,serif;">BBC Sport NI looks at how Republic of Ireland will try to contain Poland's prolific captain Ewa Pajor over two legs as they look to qualify for the Women's World Cup.</div>
+          <a href="https://www.bbc.co.uk/sport/football/articles/cmvg2dx3qxzyo?at_medium=RSS&at_campaign=rss" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Points shared in entertaining Merseyside derby</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 6px;text-transform:uppercase;letter-spacing:0.03em;">Sky Sports - Football</div>
+          <div style="font-size:14px;color:#333;line-height:1.5;font-family:Georgia,serif;">Everton and Liverpool shared the points in an entertaining Merseyside derby, with highlights of the Premier League match available to watch for free.</div>
+          <a href="https://www.skysports.com/watch/video/13617950/everton-1-1-liverpool-premier-league-highlights" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Liverpool held by Everton in lively derby as Szoboszlai scores stunner</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 6px;text-transform:uppercase;letter-spacing:0.03em;">Sky Sports - Football</div>
+          <div style="font-size:14px;color:#333;line-height:1.5;font-family:Georgia,serif;">Liverpool's recent winning run ended with a 1-1 draw against rivals Everton at the Hill Dickinson Stadium, with Szoboszlai scoring a stunning goal in a lively derby.</div>
+          <a href="https://www.skysports.com/football/everton-vs-liverpool/report/559557" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+
+  <div style="text-align:center;font-size:11px;color:#999;margin-top:24px;">
+    Generated automatically. Headlines and teasers only - click through for full articles.
+  </div>
+</div>
+</body></html>

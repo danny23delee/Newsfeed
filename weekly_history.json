@@ -1,20 +1,5 @@
 [
   {
-    "date": "2026-11-20",
-    "stories": [
-      {
-        "title": "UK, EU launch reset with deals on food, youth mobility",
-        "category": "Politics",
-        "why_it_matters": "It marks a formal reset in UK-EU relations by altering the post-Brexit terms between the two sides."
-      },
-      {
-        "title": "Trump, Putin and Xi release 'peace declaration' after historic meeting",
-        "category": "World",
-        "why_it_matters": "It is the first time the three leaders have held a trilateral discussion, which makes the meeting notable."
-      }
-    ]
-  },
-  {
     "date": "2026-11-21",
     "stories": []
   },
@@ -62,6 +47,10 @@
   },
   {
     "date": "2026-11-28",
+    "stories": []
+  },
+  {
+    "date": "2026-11-29",
     "stories": []
   }
 ]
