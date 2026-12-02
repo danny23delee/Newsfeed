@@ -1,19 +1,5 @@
 [
   {
-    "date": "2026-11-22",
-    "stories": []
-  },
-  {
-    "date": "2026-11-23",
-    "stories": [
-      {
-        "title": "O'Connor to 'vigorously' challenge sacking as HSE chief",
-        "category": "Ireland",
-        "why_it_matters": "A contested dismissal at the head of the health service points to a dispute over the leadership of a major public body."
-      }
-    ]
-  },
-  {
     "date": "2026-11-24",
     "stories": [
       {
@@ -52,5 +38,15 @@
   {
     "date": "2026-11-30",
     "stories": []
+  },
+  {
+    "date": "2026-12-02",
+    "stories": [
+      {
+        "title": "As it happened: I had no role in sacking, says Minister",
+        "category": "Ireland",
+        "why_it_matters": "The resignation of the board chair shows how serious the row over the dismissal has become for the health service's leadership and for the Government."
+      }
+    ]
   }
 ]
