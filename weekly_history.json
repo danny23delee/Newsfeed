@@ -1,15 +1,5 @@
 [
   {
-    "date": "2026-11-24",
-    "stories": [
-      {
-        "title": "HSE board: CEO removed unanimously, not over single event",
-        "category": "Ireland",
-        "why_it_matters": "The statement gives the board's account of the decision at the top of the national health service, which has been publicly questioned."
-      }
-    ]
-  },
-  {
     "date": "2026-11-25",
     "stories": [
       {
@@ -48,5 +38,9 @@
         "why_it_matters": "The resignation of the board chair shows how serious the row over the dismissal has become for the health service's leadership and for the Government."
       }
     ]
+  },
+  {
+    "date": "2026-12-03",
+    "stories": []
   }
 ]
