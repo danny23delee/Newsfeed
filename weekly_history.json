@@ -1,9 +1,5 @@
 [
   {
-    "date": "2026-11-30",
-    "stories": []
-  },
-  {
     "date": "2026-12-02",
     "stories": [
       {
@@ -40,6 +36,16 @@
         "title": "Govt wins confidence motion in Minister for Health",
         "category": "Ireland",
         "why_it_matters": "The vote shows the Government has enough support in the D\u00e1il to keep the minister in her post."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-09",
+    "stories": [
+      {
+        "title": "Federal Reserve raises rates and signals further increases in 2027",
+        "category": "Business",
+        "why_it_matters": "It shows the Fed is willing to act against pressure from the president, and higher rates keep borrowing costs elevated."
       }
     ]
   }
