@@ -1,15 +1,5 @@
 [
   {
-    "date": "2026-12-02",
-    "stories": [
-      {
-        "title": "As it happened: I had no role in sacking, says Minister",
-        "category": "Ireland",
-        "why_it_matters": "The resignation of the board chair shows how serious the row over the dismissal has become for the health service's leadership and for the Government."
-      }
-    ]
-  },
-  {
     "date": "2026-12-03",
     "stories": []
   },
@@ -58,5 +48,9 @@
         "why_it_matters": "It ends the veteran leader's grip on power and changes who leads Israel."
       }
     ]
+  },
+  {
+    "date": "2026-12-11",
+    "stories": []
   }
 ]
