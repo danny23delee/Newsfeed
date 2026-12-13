@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html><body style="margin:0;padding:0;background:#f2efe9;">
+<div style="max-width:640px;margin:0 auto;background:#fff;padding:28px 24px;">
+  <div style="text-align:center;border-bottom:4px double #111;padding-bottom:10px;margin-bottom:18px;">
+    <div style="font-family:Georgia,serif;font-size:30px;font-weight:900;letter-spacing:0.02em;">THE MORNING BRIEF</div>
+    <div style="font-size:12px;color:#555;text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">Sunday 13 December 2026</div>
+    <div style="text-align:center;font-family:Georgia,serif;font-size:13px;color:#555;margin-top:6px;">Dublin today: Moderate drizzle, 8–11°C, 51% chance of rain</div>
+  </div>
+
+  
+        <div style="border:2px solid #111;padding:16px 18px;margin-bottom:24px;">
+          <div style="font-family:Georgia,serif;font-size:16px;font-weight:900;text-transform:uppercase;margin-bottom:8px;">🔎 Verify a Claim</div>
+          <div style="font-family:Georgia,serif;font-size:13px;color:#555;margin-bottom:10px;">Heard something on TikTok or elsewhere? Check it against real news sources.</div>
+          <div style="display:flex;gap:8px;">
+            <input id="verify-input" type="text" placeholder="e.g. Did the government really ban X?" style="flex:1;padding:8px;font-family:Georgia,serif;font-size:14px;border:1px solid #999;box-sizing:border-box;" />
+            <button id="verify-btn" style="padding:8px 16px;font-family:Georgia,serif;font-weight:700;background:#111;color:#fff;border:none;cursor:pointer;white-space:nowrap;">Check</button>
+          </div>
+          <div id="verify-result" style="margin-top:12px;font-family:Georgia,serif;font-size:14px;color:#333;white-space:pre-wrap;line-height:1.5;"></div>
+        </div>
+        <script>
+        (function() {
+          var btn = document.getElementById('verify-btn');
+          var input = document.getElementById('verify-input');
+          var result = document.getElementById('verify-result');
+          function runCheck() {
+            var query = input.value.trim();
+            if (!query) return;
+            result.textContent = 'Checking...';
+            btn.disabled = true;
+            fetch("newslette-verify.daniel04delee.workers.dev", {
+              method: 'POST',
+              headers: {'Content-Type': 'application/json'},
+              body: JSON.stringify({query: query})
+            })
+              .then(function(r) { return r.json(); })
+              .then(function(data) {
+                result.textContent = data.error ? ('Error: ' + data.error) : data.result;
+              })
+              .catch(function(e) {
+                result.textContent = 'Something went wrong: ' + e;
+              })
+              .finally(function() { btn.disabled = false; });
+          }
+          btn.addEventListener('click', runCheck);
+          input.addEventListener('keydown', function(e) { if (e.key === 'Enter') runCheck(); });
+        })();
+        </script>
+        
+  
+        <div style="background:#111;color:#fff;padding:14px 18px;margin-bottom:22px;">
+          <div style="font-family:Georgia,serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">Today's Bulletin</div>
+          <ul style="font-family:Georgia,serif;font-size:14px;line-height:1.4;padding-left:18px;margin:0;"><li style='margin-bottom:6px;'>LEAD: Serbia's explosion death toll climbs to 14, and authorities have tightened security at defence sites.</li><li style='margin-bottom:6px;'>Thaw watch: Israel plans to reopen its Irish embassy, and the Government welcomes the move. It hints at easing ties between Israel and two of its sharpest European critics.</li><li style='margin-bottom:6px;'>G20 showdown: Burnham and von der Leyen won't boycott Putin's video call, while Zelensky urges leaders to remember Russia is the 'aggressor'.</li><li style='margin-bottom:6px;'>Health Minister in the hot seat: after three weeks of drama, Tóibín demands a correction to the Dáil record.</li><li style='margin-bottom:6px;'>Premier League: Arsenal go six points clear with a 4-1 win over Bournemouth, while Man Utd sink further with a 2-1 loss at bottom club Palace, leaving the two level on points.</li></ul>
+        </div>
+        
+  
+    <div style="border:2px solid #111;padding:16px 18px;margin-bottom:24px;background:#faf8f4;">
+      <div style="font-family:Georgia,serif;font-size:20px;font-weight:900;text-transform:uppercase;margin-bottom:10px;">⚽ Fixtures &amp; Results</div>
+      
+      <div style="font-weight:700;font-family:Georgia,serif;font-size:16px;margin-bottom:6px;">Today's Fixtures</div>
+      <p style='color:#777;font-family:Georgia,serif;font-size:15px;'>No Liverpool, Real Betis, or Cork City fixtures today.</p>
+    
+      <div style="font-weight:700;font-family:Georgia,serif;font-size:16px;margin-top:14px;margin-bottom:6px;">Yesterday's Results</div>
+      <p style='color:#777;font-family:Georgia,serif;font-size:15px;'>No results from yesterday.</p>
+    
+    </div>
+    
+  
+        <div style="border:1px solid #ccc;padding:12px 16px;margin-bottom:24px;">
+          <div style="font-family:Georgia,serif;font-size:14px;font-weight:700;text-transform:uppercase;margin-bottom:6px;">💷 Next Match Odds (informational only)</div>
+          <ul style='font-family:Georgia,serif;font-size:13px;color:#333;padding-left:22px;margin:0 0 16px;'><li style='margin-bottom:6px;'>Liverpool v Tottenham Hotspur: Liverpool 1.99, Tottenham Hotspur 3.75, Draw 3.9 (via Smarkets)</li></ul>
+        </div>
+        
+  
+        <div style="border:1px solid #ccc;padding:12px 16px;margin-bottom:24px;">
+          <div style="font-family:Georgia,serif;font-size:14px;font-weight:700;text-transform:uppercase;margin-bottom:6px;">📅 On The Calendar</div>
+          <ul style='font-family:Georgia,serif;font-size:13px;color:#333;padding-left:22px;margin:0 0 16px;'><li style='margin-bottom:6px;'>ECB Governing Council rate decision — Thu 17 Dec (in 4 days)</li></ul>
+        </div>
+        
+
+  <div style="font-family:Georgia,serif;font-size:18px;font-weight:700;text-transform:uppercase;border-bottom:2px solid #111;margin:26px 0 12px;padding-bottom:4px;">🔴 Top Stories</div>
+  <p style='color:#777;'>Nothing cleared the must-know bar today.</p>
+
+  
+        <div style="font-family:Georgia,serif;font-size:18px;font-weight:700;text-transform:uppercase;border-bottom:2px solid #111;margin:26px 0 12px;padding-bottom:4px;">📊 This Week</div>
+        <ul style="font-family:Georgia,serif;font-size:14px;line-height:1.5;color:#333;padding-left:20px;margin:0 0 16px;"><li style='margin-bottom:8px;'>Ireland: The Government won a confidence motion in the Minister for Health on Tuesday, showing it has enough support in the Dáil to keep her in post.</li><li style='margin-bottom:8px;'>Business: The Federal Reserve raised interest rates on Wednesday and signalled further increases in 2027. The move shows the Fed is willing to act despite pressure from the president, and it keeps borrowing costs elevated.</li><li style='margin-bottom:8px;'>World: Eisenkot dislodged Netanyahu to become Israeli prime minister on Thursday, ending the veteran leader's grip on power and changing who leads Israel.</li></ul>
+        
+
+  <div style="font-family:Georgia,serif;font-size:16px;font-weight:700;text-transform:uppercase;border-bottom:2px solid #111;margin:26px 0 12px;padding-bottom:4px;">🇮🇪 Ireland</div>
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Government welcomes Israel's plan to reopen Irish embassy</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">RTE - News</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">Israel's new Foreign Minister Yair Lapid has said he plans to restore full diplomatic representation in Spain and Ireland. The Irish government has welcomed the plan to reopen the embassy. Both countries have led European criticism of Israel's war in Gaza. It suggests a possible thaw in relations between Israel and two of its sharpest critics in Europe. Watch for whether Israel sets out concrete steps or a timeline for restoring its diplomatic presence in Ireland and Spain.</div>
+          <a href="https://www.rte.ie/news/ireland/2026/1213/1602750-israel-dublin-embassy/" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">US did not back UNIFIL because of Israel, says Taoiseach</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">RTE - News</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">Taoiseach Micheál Martin said the US did not back continuing a UN mission involving Ireland because "Israel doesn't want eyes and ears of the world" in southern Lebanon. It shows the Irish government publicly linking US policy on the UN mission to Israel's wishes, and the mission involves Irish personnel. Watch for any response from the US or Israel to the Taoiseach's claim, and for what happens next to the UN mission.</div>
+          <a href="https://www.rte.ie/news/2026/1213/1602746-taoiseach-unifil-lebanon/" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Tóibín calls on Health Minister to correct Dáil record</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">RTE - News</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">Aontú leader Peadar Tóibín has called on the Minister for Health to correct the Dáil record. He says a newspaper report appeared to contradict part of her contribution to Tuesday's confidence debate. Accuracy of ministerial statements to the Dáil is a serious matter, and the claim adds pressure on the minister. Watch for whether the Minister responds or corrects the record.</div>
+          <a href="https://www.rte.ie/news/politics/2026/1213/1602757-minister-health-record/" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Taoiseach announces additional €10m funding for UNRWA to aid Palestinian refugees in Gaza</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">TheJournal.ie (VERIFY)</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">The Taoiseach announced an extra €10m in funding for UNRWA to aid Palestinian refugees in Gaza. This is on top of the €20 million in core funding Ireland has already given UNRWA this year. It raises Ireland's total UNRWA support this year to €30 million, a sign of its continued backing for aid to Palestinian refugees. Watch for how the funding is delivered and whether Ireland announces further support.</div>
+          <a href="https://www.thejournal.ie/taoiseach-funding-unrwa-palestine-7257089-Dec2026/" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        <div style="font-family:Georgia,serif;font-size:16px;font-weight:700;text-transform:uppercase;border-bottom:2px solid #111;margin:26px 0 12px;padding-bottom:4px;">💷 Business & Markets</div>
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Canada, India agree to slash or eliminate most tariffs</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">RTE - News</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">Canada and India have struck a deal that would slash or eliminate tariffs on more than 95% of trade, Prime Minister Mark Carney said while hosting Narendra Modi. The deal is part of Canada's push to reduce its economic dependence on the United States. Watch for the detailed terms of the agreement and how it is put into effect.</div>
+          <a href="https://www.rte.ie/news/world/2026/1213/1602729-canada-india-deal/" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Kremlin-backed fintech laundered $10bn using Tether</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">FT - World</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">Moscow's A7 scheme, a Kremlin-backed fintech, laundered $10bn using the Tether stablecoin USDT. It helped Russian businesses pay for imports despite western sanctions. It shows how stablecoins can be used to get around western sanctions on Russia. Watch for any response from western authorities or from Tether to the findings.</div>
+          <a href="https://www.ft.com/content/524aa3d7-77c6-4ad4-b5ca-db953a6f5328?syn-25a6b1a6=1" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        <div style="font-family:Georgia,serif;font-size:16px;font-weight:700;text-transform:uppercase;border-bottom:2px solid #111;margin:26px 0 12px;padding-bottom:4px;">🏛️ Politics</div>
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Taoiseach warns against 'Brexit type vote' on Irish unity</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">RTE - News</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">Taoiseach Micheál Martin warned against a 'Brexit type vote' on Irish unity. He voiced support for an EU-UK customs union while welcoming British Prime Minister Andy Burnham's move to seek closer alignment with Europe. It shows the Irish government backing closer UK-EU ties while cautioning about how any vote on Irish unity is approached. Watch for how Burnham's government follows up on closer alignment with Europe, including the customs union idea.</div>
+          <a href="https://www.rte.ie/news/2026/1213/1602771-taoiseach-uk-eu/" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">What next for health minister after three weeks of drama?</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">RTE - News</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">Three weeks of high political drama have surrounded Health Minister Jennifer Carroll MacNeill and the health service. Political Correspondent Barry Lenihan looks at what might happen next. The minister's position and the state of the health service are under sustained political scrutiny. Watch for the next developments in the Dáil and for any further pressure on the minister.</div>
+          <a href="https://www.rte.ie/news/analysis-and-comment/2026/1213/1602713-jennifer-carroll-macneill/" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Burnham and von der Leyen will not boycott Putin’s G20 summit video call</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">FT - UK</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">UK prime minister Burnham and European Commission president von der Leyen will not boycott Putin's G20 summit video call. They intend to stay in the room and 'call out' Russia's full-scale invasion of Ukraine. It shows they would rather confront Russia directly at the summit than walk out. Watch for what they say during the call and how Putin and other leaders respond.</div>
+          <a href="https://www.ft.com/content/9ff735be-caa6-4acd-90b6-89a7de33217e?syn-25a6b1a6=1" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        <div style="font-family:Georgia,serif;font-size:16px;font-weight:700;text-transform:uppercase;border-bottom:2px solid #111;margin:26px 0 12px;padding-bottom:4px;">🤖 Technology</div>
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">US-China AI dialogue stalled ahead of Xi-Trump meeting in Miami</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">FT - World</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">US-China dialogue on AI has stalled ahead of a Xi-Trump meeting in Miami. Washington's rules on access to chips and an Nvidia scandal are complicating the talks. Chip access and AI are central points of friction between the two powers, and the stalled talks could affect the leaders' meeting. Watch whether AI and chip issues feature at the Xi-Trump meeting in Miami.</div>
+          <a href="https://www.ft.com/content/4c3e92a9-8373-4b33-b30b-1f974cab3d06?syn-25a6b1a6=1" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        <div style="font-family:Georgia,serif;font-size:16px;font-weight:700;text-transform:uppercase;border-bottom:2px solid #111;margin:26px 0 12px;padding-bottom:4px;">🌍 World</div>
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Serbia tightens security as explosion death toll hits 14</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">RTE - News</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">A series of blasts at an explosives factory in a Belgrade suburb killed 14 people, injured more than 1,700 and severely damaged hundreds of homes. Serbian authorities said they have tightened security at key defence facilities. The scale of casualties and damage is large, and the added security at defence sites suggests authorities are treating the situation seriously. Watch for updates on the death toll, the cause of the blasts and help for those whose homes were damaged.</div>
+          <a href="https://www.rte.ie/news/europe/2026/1213/1602733-serbia-explosion/" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">'We've just begun', says Netanyahu as thousands protest</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">RTE - News</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">Thousands of right-wing demonstrators rallied in Tel Aviv against Israel's new government, and dozens were arrested for blocking a highway overnight. Former prime minister Benjamin Netanyahu had urged the protests and said "We've just begun". It shows deep opposition to the new government and Netanyahu's willingness to mobilise supporters against it. Watch for further protests and more arrests as Netanyahu's campaign continues.</div>
+          <a href="https://www.rte.ie/news/world/2026/1213/1602731-israel-protests/" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">G20 must remember Russia is the 'aggressor' - Zelensky</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">RTE - News</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">Ukraine's Volodymyr Zelensky urged world leaders to remember that Moscow started the war. He spoke after news that Russia's Vladimir Putin will join the G20 summit by video link. Zelensky is pressing G20 leaders to keep Russia's responsibility for the war in focus while Putin takes part. Watch how G20 leaders address Russia and the war during the summit and Putin's video appearance.</div>
+          <a href="https://www.rte.ie/news/world/2026/1213/1602747-g20-ukraine-russia/" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Trump downplays reports of plans to attack Cuba</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.03em;">RTE - News</div>
+          <div style="font-size:14px;color:#333;line-height:1.55;font-family:Georgia,serif;">US President Donald Trump downplayed media reports of an imminent decision to overthrow Cuba's communist government. Cuba's leader said Cuba was bolstering its defences amid a "real and growing" threat. The conflicting messages show rising tension between Washington and Havana. Watch for any further US statements or action on Cuba and for Cuba's defensive moves.</div>
+          <a href="https://www.rte.ie/news/us/2026/1213/1602737-trump-us-cuba/" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+
+  <div style="font-family:Georgia,serif;font-size:16px;font-weight:700;text-transform:uppercase;border-bottom:2px solid #111;margin:26px 0 12px;padding-bottom:4px;">👀 Worth Knowing</div>
+  <ul style='font-family:Georgia,serif;font-size:14px;color:#333;padding-left:22px;margin:0 0 16px;'><li style='margin-bottom:6px;'><a href='https://www.thejournal.ie/alsaa-dublin-airport-7257401-Dec2026/' style='color:#333;text-decoration:none;'>Operators behind shuttered leisure centre near Dublin Airport urged to publish safety reports</a> <span style='color:#999;font-size:12px;'>(TheJournal.ie (VERIFY))</span></li><li style='margin-bottom:6px;'><a href='https://www.thejournal.ie/political-winners-and-losers-12-7254513-Dec2026/' style='color:#333;text-decoration:none;'>'I won't stand for lies': The winners and losers of the political week</a> <span style='color:#999;font-size:12px;'>(TheJournal.ie (VERIFY))</span></li><li style='margin-bottom:6px;'><a href='https://www.thejournal.ie/irish-rail-new-timetable-2-7255272-Dec2026/' style='color:#333;text-decoration:none;'>Irish Rail has a new timetable. Here's what's changing for commuters</a> <span style='color:#999;font-size:12px;'>(TheJournal.ie (VERIFY))</span></li><li style='margin-bottom:6px;'><a href='https://www.rte.ie/news/ireland/2026/1213/1602706-ireland-fishing-hague/' style='color:#333;text-decoration:none;'>Hague Preferences 'key' in EU fishing quota negotiations</a> <span style='color:#999;font-size:12px;'>(RTE - News)</span></li><li style='margin-bottom:6px;'><a href='https://www.ft.com/content/85ddf31e-8496-4bab-ad63-5db2f6920cba?syn-25a6b1a6=1' style='color:#333;text-decoration:none;'>Gadi Eisenkot expected to take more ‘strategic’ approach to Iran</a> <span style='color:#999;font-size:12px;'>(FT - World)</span></li><li style='margin-bottom:6px;'><a href='https://www.ft.com/content/f8922b91-410c-4b73-beb6-da307d53bbb7?syn-25a6b1a6=1' style='color:#333;text-decoration:none;'>Chip-backed AI debt deals surpass $200bn</a> <span style='color:#999;font-size:12px;'>(FT - UK)</span></li></ul>
+
+  <div style="font-family:Georgia,serif;font-size:16px;font-weight:700;text-transform:uppercase;border-bottom:2px solid #111;margin:26px 0 12px;padding-bottom:4px;">🏆 Sport</div>
+
+  <div style="font-weight:700;font-family:Georgia,serif;font-size:15px;margin-bottom:10px;">Premier League</div>
+  
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Man Utd sink deeper into trouble after defeat at bottom club Palace</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 6px;text-transform:uppercase;letter-spacing:0.03em;">Sky Sports - Football</div>
+          <div style="font-size:14px;color:#333;line-height:1.5;font-family:Georgia,serif;">Manchester United hit yet another new low as bottom club Crystal Palace beat them 2-1 to leave both sides level on points at the foot of the Premier League table.</div>
+          <a href="https://www.skysports.com/football/crystal-palace-vs-manchester-united/report/559587" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Arsenal thrash Bournemouth to go six points clear</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 6px;text-transform:uppercase;letter-spacing:0.03em;">Sky Sports - Football</div>
+          <div style="font-size:14px;color:#333;line-height:1.5;font-family:Georgia,serif;">Arsenal moved six points clear at the top of the Premier League as Martin Odegaard scored twice in a 4-1 win over Bournemouth.</div>
+          <a href="https://www.skysports.com/football/arsenal-vs-bournemouth/report/559584" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Jackson scores hat-trick as Villa hit Coventry for six</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 6px;text-transform:uppercase;letter-spacing:0.03em;">Sky Sports - Football</div>
+          <div style="font-size:14px;color:#333;line-height:1.5;font-family:Georgia,serif;">Hat-trick hero Nicolas Jackson guided Aston Villa to a dominant 6-0 win at Coventry City to extend their unbeaten run to 11 games in the Premier League.</div>
+          <a href="https://www.skysports.com/football/coventry-city-vs-aston-villa/report/559586" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+
+  <div style="font-weight:700;font-family:Georgia,serif;font-size:15px;margin:16px 0 10px;">Champions League</div>
+  <p style='color:#777;'>No notable general Champions League storylines today.</p>
+
+  <div style="font-weight:700;font-family:Georgia,serif;font-size:15px;margin:16px 0 10px;">Other Sports</div>
+  <ul style='font-family:Georgia,serif;font-size:14px;color:#333;padding-left:22px;margin:0 0 16px;'><li style='margin-bottom:6px;'><a href='https://www.bbc.co.uk/sport/football/videos/cwz0kz3gjlp5o?at_medium=RSS&at_campaign=rss' style='color:#333;text-decoration:none;'>Kane is crowned BBC's Sports Personality of the Year</a> <span style='color:#999;font-size:12px;'>(BBC - Sport)</span></li><li style='margin-bottom:6px;'><a href='https://www.bbc.co.uk/sport/mixed-martial-arts/articles/c5lyk8wg2w1jo?at_medium=RSS&at_campaign=rss' style='color:#333;text-decoration:none;'>Lopes knocks out Oliveira in 58 seconds to win BMF title</a> <span style='color:#999;font-size:12px;'>(BBC - Sport)</span></li><li style='margin-bottom:6px;'><a href='https://www.bbc.co.uk/sport/football/articles/c6n0l714y2evo?at_medium=RSS&at_campaign=rss' style='color:#333;text-decoration:none;'>Resilient Rangers end trophy famine - now they hope feast will follow</a> <span style='color:#999;font-size:12px;'>(BBC - Sport)</span></li><li style='margin-bottom:6px;'><a href='https://www.skysports.com/football/news/12040/13623466/man-city-charges-appeal-to-start-on-monday-over-guilty-verdict-relating-to-breaches-of-premier-league-financial-rules' style='color:#333;text-decoration:none;'>Man City appeal to start on Monday</a> <span style='color:#999;font-size:12px;'>(Sky Sports - News)</span></li></ul>
+
+  
+
+  <div style="font-weight:700;font-family:Georgia,serif;font-size:15px;margin:16px 0 10px;">Your Teams &amp; Players</div>
+  
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Bayern want Spurs winger Moore - Monday's gossip</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 6px;text-transform:uppercase;letter-spacing:0.03em;">BBC - Football</div>
+          <div style="font-size:14px;color:#333;line-height:1.5;font-family:Georgia,serif;">Bayern Munich are planning a move for Tottenham Hotspur's Mikey Moore, Real Madrid's Trent Alexander-Arnold is not for sale and Liverpool rule out a potential January exit for Ryan Gravenberch.</div>
+          <a href="https://www.bbc.co.uk/sport/football/articles/crz9dzgp1419o?at_medium=RSS&at_campaign=rss" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Olsson scores four in 16 minutes as Liverpool beat Birmingham</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 6px;text-transform:uppercase;letter-spacing:0.03em;">BBC - Football</div>
+          <div style="font-size:14px;color:#333;line-height:1.5;font-family:Georgia,serif;">Beata Olsson scores four goals in 16 remarkable first-half minutes as Liverpool blew Birmingham City away with a statement victory.</div>
+          <a href="https://www.bbc.co.uk/sport/football/videos/cqglr79yz5dlo?at_medium=RSS&at_campaign=rss" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+        <div style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #ddd;">
+          <div style="font-size:18px;font-weight:700;font-family:Georgia,serif;color:#111;">Should Liverpool be concerned about a lack of goals at home?</div>
+          <div style="font-size:12px;color:#777;margin:2px 0 6px;text-transform:uppercase;letter-spacing:0.03em;">BBC - Football</div>
+          <div style="font-size:14px;color:#333;line-height:1.5;font-family:Georgia,serif;">Speaking on Match of the Day, Thomas Hitzlsperger discusses whether Liverpool should be concerned about their home form after another match in which they failed to score at Anfield in the Premier League.</div>
+          <a href="https://www.bbc.co.uk/sport/football/videos/cmzx9eq01kv4o?at_medium=RSS&at_campaign=rss" style="font-size:13px;color:#8b0000;text-decoration:none;">Read full story &rarr;</a>
+        </div>
+        
+
+  <div style="text-align:center;font-size:11px;color:#999;margin-top:24px;">
+    Generated automatically. Headlines and teasers only - click through for full articles.
+  </div>
+</div>
+</body></html>
